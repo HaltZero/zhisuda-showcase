@@ -1,32 +1,41 @@
 # Zhisuda · 职速达
 
-You correct a date on your résumé. A few seconds later, an AI rewrite arrives with the old date. Should you still be able to apply it with one click?
+Zhisuda helps university students tailor a résumé to a job description and practice interviews. The résumé editor and mock interviews are available on the web and on Windows.
 
-I want the correction to survive that click. In [Zhisuda](https://zhisuda.zhijingplatform.top/), you see your draft and the suggested wording side by side. The suggestions take the target job description into account, and you decide what to accept, section by section.
+[Website](https://zhisuda.zhijingplatform.top/) · [Web workspace](https://zhisuda.zhijingplatform.top/app/) · [Release notes](https://zhisuda.zhijingplatform.top/changelog/) · [Earlier public version](https://github.com/zsrd-xto/zhisuda-desktop)
 
-The desktop app shows when you have unsaved changes, when a save is in progress, and whether it succeeded. You can also track jobs and practice answering mock interview questions and follow-ups based on your draft.
+职速达面向大学生求职。网页版和 Windows 客户端都支持导入、编辑和预览简历。选定目标岗位后，可以逐段对照原文和 AI 建议，自行决定采纳哪些修改。模拟面试会根据回答继续追问，结束后可以回顾作答表现。
 
-职速达里，我最在意的是改稿的先后顺序。对照建议时，你可能顺手改了简历里的一个日期。旧建议不该把日期改回去，点撤销时也得保住你后来写的内容。
+## Résumé review and interview practice
 
-[Release notes](https://zhisuda.zhijingplatform.top/changelog/) · [Earlier public version in zsrd-xto/zhisuda-desktop](https://github.com/zsrd-xto/zhisuda-desktop)
+- **Edit and preview.** Import a résumé, revise individual sections, and preview the document. On Windows, the editor shows unsaved changes, saves in progress, and whether a save succeeded.
+- **Review suggestions.** Compare the draft with AI suggestions based on the target job description. Review the wording side by side and choose which changes to accept, one section at a time.
+- **Practice and review.** Answer mock interview questions, respond to follow-ups, and review the session afterward.
 
-## What happens between review and acceptance
+## Application tracking on Windows
 
-I used a fictional résumé in a [standalone Python example](stale_suggestion_demo.py). The first suggestion rewrites a paragraph about a campus reading group. While it’s pending, the writer edits that paragraph by hand. The draft moves from revision 0 to 1.
+The Windows client (version 0.1.9) also supports job filters, saved positions, and an application board. Students can shortlist openings and track each application as it moves through the hiring process.
 
-Each batch records the draft’s `base_revision` and the `original_text` of every section it would change. [The apply function](stale_suggestion_demo.py#L102-L134) checks both before writing anything.
+## Technical example
 
-- The first suggestion fails with `stale_revision`. Editing a different section would also change the draft’s revision and block the batch.
-- If the revision matches but a target section’s text differs, the check returns `original_text_changed`. Every section keeps its current text.
-- A fresh suggestion passes both checks. Applying it moves the draft to revision 2 and records the text before and after the change.
+<details>
+<summary>Revision checks for résumé suggestions and undo</summary>
 
-## When undo would erase a later edit
+The [Python example](stale_suggestion_demo.py) runs offline with a fictional résumé and fixed suggestions. It contains no applicant data or private application code.
 
-[Undo](stale_suggestion_demo.py#L137-L149) can restore the previous wording while the revision and all adopted passages still match the saved record. In the example, the writer makes another edit at revision 3. Undo then returns `undo_invalidated_by_edit` and leaves that edit in place. If the revision matches but the wording has changed, the check returns `adopted_text_changed`.
+[Applying a suggestion](stale_suggestion_demo.py#L102-L134) checks the draft’s `base_revision` and every target section’s `original_text` before changing any section.
 
-The [tests](test_stale_suggestion_demo.py) cover a successful undo and both failure cases. The example uses fixed suggestions and runs offline with the Python 3.10+ standard library.
+- A manual edit advances the draft from revision 0 to 1. The old batch fails with `stale_revision` even if the edit was in another section.
+- A mismatch in the original text rejects the entire batch with `original_text_changed`, even when the revision matches.
+- A fresh batch advances the draft to revision 2 and records the previous and adopted text.
+
+[Undo](stale_suggestion_demo.py#L137-L149) restores the previous text only while the revision and adopted passages still match. Another edit advances the draft to revision 3 and blocks undo with `undo_invalidated_by_edit`. A change to the adopted text with the same revision returns `adopted_text_changed`.
+
+The [unit tests](test_stale_suggestion_demo.py) cover adoption, rejection, successful undo, and both undo checks. The example and tests use the Python 3.10+ standard library.
 
 ```sh
 python stale_suggestion_demo.py
 python -m unittest -v test_stale_suggestion_demo.py
 ```
+
+</details>
