@@ -1,17 +1,46 @@
-# 职速达 · Zhisuda Desktop
+# Zhisuda · 职速达 — `zhisuda-showcase`
 
-面向求职者的桌面工作台，把简历编辑、岗位筛选和投递记录放在同一个项目里。
+An AI-assisted job-search desktop workbench uniting resume editing, section-level suggestion review, job tracking, and mock-interview practice.
 
-## 项目展示
+面向求职者的 AI 求职辅助工作台，将简历编辑、逐段建议对照、岗位管理与模拟面试练习整合在清晰的工作流中。
 
-- **简历工作台**：维护简历经历，针对目标岗位生成修改建议，对照原文确认后再应用。
-- **岗位与投递**：按求职偏好浏览岗位，记录投递及后续进展。
-- **模拟面试**：根据目标岗位练习回答，再查看反馈；这是辅助练习，不代表招聘结果。
+> **Public Links / 公开入口（已核验可达）**
+> - **Official Website / 官网首页**：[https://zhisuda.zhijingplatform.top/](https://zhisuda.zhijingplatform.top/)
+> - **Public Changelog / 更新日志**：[https://zhisuda.zhijingplatform.top/changelog/](https://zhisuda.zhijingplatform.top/changelog/)
+> - **Historical Reference / 早期外部公开版本**：[`zsrd-xto/zhisuda-desktop`](https://github.com/zsrd-xto/zhisuda-desktop)（早期外部公开版本，仅作历史参考，**本仓不复制其代码**）
 
-## 一个具体的设计点
+---
 
-编辑简历时，把“输入已修改”“正在保存”“保存成功”和“保存失败”分开显示。用户切换页面时，尚未确认的保存结果不会被当成已经落盘。AI 修改也保留原稿供对照，不直接覆盖。
+## Showcase Highlights · 项目要点
 
-桌面端采用 Electron、React 和 TypeScript。验证关注简历编辑与离页、岗位和消息页面回归，以及桌面端与外部登录页面之间的权限边界。
+- **Resume Workbench / 简历工作台**：Edit structured resume sections, generate section-level suggestions against a target job description, inspect side-by-side changes, and adopt only after explicit confirmation.
+- **Explicit Save & Version Integrity / 显式保存与版本边界**：Separate dirty, saving, saved, and failed states so unconfirmed changes are never mistaken for persisted drafts; stale AI proposals never silently overwrite newer edits.
+- **Mock Interview Practice / 模拟面试**：Practice structured questions and follow-ups grounded in user-provided drafts; designed strictly as preparation assistance rather than hiring guarantees.
 
-> 本仓是项目展示，不提供生产源码、历史提交、真实求职数据或安装包。
+---
+
+## Standalone Fictional Demo · 独立虚构示例与测试
+
+To illustrate one core safety invariant without publishing private source code, this repository ships a **brand-new, standalone, 100% fictional Python example** (`stale_suggestion_demo.py`) and zero-dependency standard-library unit tests (`test_stale_suggestion_demo.py`).
+
+为在不公开生产源码的前提下展示核心防覆盖逻辑，本仓新增了**完全独立、全虚构**的 Python 标准库示例与单元测试：
+
+1. Proposals bind to both `base_revision` and every target section's `original_text`.
+2. Any edit before adoption rejects the entire batch atomically (`stale_revision` / `original_text_changed`), preserving newer user text.
+3. Undo restores pre-adoption text only while `revision` and adopted texts remain unchanged; any subsequent manual edit invalidates undo (`undo_invalidated_by_edit`).
+
+### Run & Verify · 运行与验证
+
+Requires Python 3.10+ (standard library only).
+
+```sh
+python stale_suggestion_demo.py
+python -m unittest -v test_stale_suggestion_demo.py
+```
+
+---
+
+## Public Scope · 公开范围说明
+
+- 本仓为项目展示仓库，**不提供**生产源码、历史私有提交、真实求职数据、密钥配置或安装包。
+- This showcase repository contains documentation and a standalone fictional demo only — no production source code, user data, credentials, or installers are included.
