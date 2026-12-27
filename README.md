@@ -39,3 +39,7 @@ python -m unittest -v test_stale_suggestion_demo.py
 ```
 
 </details>
+
+## Contact · 合作联系
+
+For Zhisuda product inquiries and collaboration: [jason.haozhe.yuan@gmail.com](mailto:jason.haozhe.yuan@gmail.com).
