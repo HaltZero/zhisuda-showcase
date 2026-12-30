@@ -19,6 +19,8 @@ Suppose your project log says *“I checked 120 test records for missing IDs.”
 | Practise one question at a time and review quotes from your answers | [Interview Coach](https://skillhq.dev/skills/haltzero/zhisuda-interview-coach) | €5 |
 | Sort due dates and carry your updated application list into the next session | [Application Tracker](https://skillhq.dev/skills/haltzero/zhisuda-application-tracker) | Free |
 
+[Follow one fictional QA internship through all four skills](examples/qa-internship.md) · [中文速览](examples/qa-internship.md#中文速览)
+
 Use the skills in a compatible agent such as Claude Code. Each €5 skill is a one-time purchase. Agent usage costs are separate. [Application Tracker is also free on Agensi](https://www.agensi.io/skills/zhisuda-application-tracker-for-follow-ups).
 
 按需选择简历审阅、岗位对比、模拟面试或免费的投递跟进工具。建议先用脱敏材料练习。四款 Skill 独立于网页版和 Windows 客户端，不会自动投递。
